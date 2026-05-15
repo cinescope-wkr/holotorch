@@ -15,7 +15,7 @@ import numpy as np
 
 from holotorch.CGH_Datatypes.ElectricField import ElectricField
 from holotorch.CGH_Datatypes.IntensityField import IntensityField
-from holotorch.CGH_Datatypes import Light
+from holotorch.CGH_Datatypes.Light import Light
 from holotorch.Optical_Components.CGH_Component import CGH_Component
 from holotorch.utils.Helper_Functions import ft2, ift2
 from holotorch.utils.Enumerators import *
