@@ -22,8 +22,8 @@ from typing import Any
 
 # Import Torch Lightning
 import pytorch_lightning as pl
-from pytorch_lightning.loggers.base import LightningLoggerBase
-from pytorch_lightning.loggers.base import LoggerCollection
+# [PATCH pl2] LightningLoggerBase -> Logger; LoggerCollection removed in PL 2.0
+from pytorch_lightning.loggers.logger import Logger
 
 # Import of HoloTorch Objects
 from holotorch.CGH_Datatypes.Light import Light
@@ -97,17 +97,19 @@ class Base_Lightning(pl.LightningModule):
 
 
     @property
-    def logger(self) -> LoggerCollection:
-        
+    def logger(self):
+        # [PATCH pl2] LoggerCollection removed in PL 2.0; return a plain list.
+        # Also filter to loggers implementing holotorch's custom BaseLogger API
+        # (log_scalar/log_image). In PL 2.x, Trainer(logger=None) attaches a
+        # default logger that lacks these methods and would crash log_scalar().
         logger = super().logger
-    
         if logger is None:
-            logger = LoggerCollection([])
-        
-        if not isinstance(logger, LoggerCollection):
-            logger = LoggerCollection([logger])
-
-        return logger
+            loggers = []
+        elif isinstance(logger, (list, tuple)):
+            loggers = list(logger)
+        else:
+            loggers = [logger]
+        return [lg for lg in loggers if hasattr(lg, "log_scalar")]
     
     def get_targets(self, batch_idx : int) -> IntensityField:
         """ Returns the targets for a given batch_idx
@@ -230,7 +232,7 @@ class Base_Lightning(pl.LightningModule):
             return
         
         loggers = self.logger
-        if isinstance(loggers, LightningLoggerBase):
+        if isinstance(loggers, Logger):
             loggers = [loggers]
         
         for logger in loggers:
@@ -256,7 +258,7 @@ class Base_Lightning(pl.LightningModule):
             return
         
         loggers = self.logger
-        if isinstance(loggers, LightningLoggerBase):
+        if isinstance(loggers, Logger):
             loggers = [loggers]
         
         for logger in loggers:
@@ -376,7 +378,7 @@ class Base_Lightning(pl.LightningModule):
             except Exception:
                 raise Exception
     
-    def training_epoch_end(self, outputs) -> None:
+    def on_train_epoch_end(self) -> None:  # [PATCH pl2] renamed from training_epoch_end (removed in PL 2.0)
 
 
 
@@ -606,7 +608,8 @@ class Base_Lightning(pl.LightningModule):
         target = ( target / amax ) * max_value # 255 represents the bitlevel
         input  = ( input / amax ) * max_value 
 
-        psnr = kornia.metrics.psnr(input = input, target = target, max_val = max_value)
+        # [PATCH kornia] psnr() first arg renamed input -> image (kornia >=0.7)
+        psnr = kornia.metrics.psnr(image = input, target = target, max_val = max_value)
 
         return psnr
 

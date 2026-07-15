@@ -11,8 +11,9 @@
 ########################################################
 
 from pytorch_lightning.utilities import rank_zero_only
-from pytorch_lightning.loggers import LightningLoggerBase
-from pytorch_lightning.utilities.cloud_io import get_filesystem
+# [PATCH pl2] LightningLoggerBase -> Logger; cloud_io moved to lightning_fabric
+from pytorch_lightning.loggers.logger import Logger
+from lightning_fabric.utilities.cloud_io import get_filesystem
 
 from holotorch.Optical_Setups.Base_Setup import Base_Setup
 from holotorch.CGH_Datatypes.Light import Light
@@ -29,7 +30,7 @@ from holotorch.utils.ImageSave import imsave
 from holotorch.utils.string_processor import convert_integer_into_string
 
 
-class BaseLogger(LightningLoggerBase):
+class BaseLogger(Logger):
     
     def __init__(self,
         save_dir: str,

@@ -992,3 +992,10 @@ fabric.properties
 
 examples/tmp.gif
 workspace.code-workspace
+
+# Large study datasets (do not commit)
+ExampleImages/div2k/
+
+# Scratch notebooks from headless tutorial runs
+SIGGRAPH_Tutorial/tutorial_patched.ipynb
+SIGGRAPH_Tutorial/tutorial_executed.ipynb
