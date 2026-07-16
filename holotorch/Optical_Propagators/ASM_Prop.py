@@ -40,7 +40,9 @@ class ASM_Prop(CGH_Component):
         Args:
             init_distance (float, optional): initial propagation distance. Defaults to 0.0.
             z_opt (bool, optional): is the distance parameter optimizable or not. Defaults to False
-            linear_conv (bool, optional): perform linear convolution (cheap) or zero padding (expensive). Defaults to True.
+            linear_conv (bool, optional): NOTE: the name is misleading. True does a cheap
+                CIRCULAR convolution (no padding); False zero-pads for a true linear
+                convolution (suppresses wrap-around, more expensive). Defaults to True.
             paraxial_kernel (bool, optional): use paraxial approximation for kernel. Defaults to False.
         """                
         super().__init__()
