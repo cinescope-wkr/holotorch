@@ -19,6 +19,31 @@ Holotorch provides the following:
     1. SLM-Lightning: Simple optimization algorithm based on gradient descent where we optimize for an SLM given an optical setup (e.g. Near-Eye or Far-Field)
     2. (Neural) Etendue Lightning: Joint optimization of a hologram and SLM-patterns
 
+# Installation
+
+```bash
+git clone --recurse-submodules https://github.com/cinescope-wkr/holotorch.git
+cd holotorch
+python3 -m venv .venv && source .venv/bin/activate
+# install PyTorch for your GPU FIRST (see install.md) — e.g. CUDA 12.8:
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+pip install -e .
+```
+
+After this, `import holotorch` works from any directory (no `PYTHONPATH`).
+Full instructions — CPU-only, other CUDA versions, optional extras, the
+example dataset — are in **[install.md](install.md)**.
+
+> This fork is modernized for the current stack (Python 3.12, PyTorch 2.x,
+> PyTorch Lightning 2.x). The example notebook runs end to end.
+
+# Documentation
+
+An architecture reference for the codebase lives in
+**[docs/architecture/](docs/architecture/)** — start with the
+[overview](docs/architecture/00-overview.md). Known rough edges are tracked in
+[docs/architecture/known-issues.md](docs/architecture/known-issues.md).
+
 # Best Practice
 see holotorch_and_visual_studio_code.md
 
