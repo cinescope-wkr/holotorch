@@ -119,7 +119,9 @@ class Resize_Field(torch.nn.Module):
 
         # release the temporary field from gpu memory
         del tmp_field
-        torch.cuda.empty_cache()
+        # [I-11] removed a per-forward torch.cuda.empty_cache(): `del` already
+        # drops the reference, and flushing the allocator cache on every forward
+        # is a perf anti-pattern (forces re-allocation the next iteration).
 
         new_shape = (*tmp_shape[:4],*Eout.shape[-2:])
         Eout = transformer_6d_4d.transform_4D_to_6D(tensor_in=Eout, newshape = new_shape)
