@@ -999,3 +999,11 @@ ExampleImages/div2k/
 # Scratch notebooks from headless tutorial runs
 SIGGRAPH_Tutorial/tutorial_patched.ipynb
 SIGGRAPH_Tutorial/tutorial_executed.ipynb
+
+# Notebook / training run artifacts
+lightning_logs/
+**/lightning_logs/
+.slm/
+**/.slm/
+.optimize/
+SIGGRAPH_Tutorial/results/
