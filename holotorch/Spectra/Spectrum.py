@@ -59,13 +59,8 @@ class Spectrum(nn.Module):
     
 
         
-    @property
-    def values(self) -> torch.Tensor:
-        return self._values
-
-    @values.setter
-    def sigma_wavelengths(self, data : torch.Tensor) -> None:
-        self.register_buffer("_values", data)
+    # [I-07] removed a dead duplicate `values` getter and a mis-named `values`
+    # setter (was `def sigma_wavelengths`); the correct getter/setter are below.
                 
     def __getitem__(self, keys):
         pass
@@ -126,13 +121,11 @@ class Spectrum(nn.Module):
             [type]: [description]
         """        
         
-        if self.device is device:
-            return self
-        else:
-            return Spectrum(
-                wavelengths=self.wavelengths.to(device),
-                values=self.values.to(device),
-            )
+        # [I-07] previously guarded on self.device, which is never defined on Spectrum
+        return Spectrum(
+            wavelengths=self.wavelengths.to(device),
+            values=self.values.to(device),
+        )
     
     @staticmethod
     def make_norm_dist(x, mean, sd):

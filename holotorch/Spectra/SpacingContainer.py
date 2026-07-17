@@ -26,7 +26,10 @@ class SpacingContainer(nn.Module):
 
         
         if torch.is_tensor(spacing) == False:
-            spacing = torch.tensor([[spacing]]).expand([1,1,2])
+            # [I-09] .contiguous() so dx (=[...,0]) and dy (=[...,1]) get
+            # independent storage; a bare .expand() aliases the same memory,
+            # so an in-place write to one silently corrupts the other.
+            spacing = torch.tensor([[spacing]]).expand([1,1,2]).contiguous()
 
 
         if tensor_dimension is None:         

@@ -126,7 +126,19 @@ class Base_Setup(CGH_Component):
         assert isinstance(component, CGH_Component), "Component needs to be a CGH Component."
         # Set the component as a member variable so that it appears in state and param dicts
         self.__setattr__(name, component, write_to_dict = True)
-    
+
+    @property
+    def component_dict(self) -> dict:
+        """[I-04] Registered optical components, keyed by the name passed to
+        add_component(). Backed by nn.Module._modules.
+
+        The subclass accessors (Expansion_setup.source -> self.component_dict
+        ['source'], etc.) referenced this attribute, but it was never defined;
+        they only resolved via an accidental nn.Module.__getattr__ fallback.
+        Defining it here makes those accessors correct and explicit.
+        """
+        return self._modules
+
     def remove_component(self, component : PARAM_COMPONENT) -> None:
         pass
     

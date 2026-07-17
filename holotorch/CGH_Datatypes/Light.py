@@ -85,13 +85,8 @@ class Light():
     def spacing(self, spacing : torch.Tensor) -> None:
         self._spacing = spacing
                   
-    @property
-    def wavelengths(self):
-        return self.wavelengths
-
-    @wavelengths.setter
-    def wavelengths(self, spectrum):
-        self.wavelengths = spectrum
+    # [I-08] removed dead recursive `wavelengths` property here; the correct
+    # `_wavelengths`-backed definition later in this class is the effective one.
 
     @property
     def requires_grad(self):
@@ -107,7 +102,7 @@ class Light():
 
     
     def abs(self) -> Light:
-        """ Detaches the data and wavelength tensor from the computational graph
+        """ Elementwise magnitude |data| as a new Light. Differentiable — does NOT detach.
         """        
         
         data = self.data.abs()
@@ -123,7 +118,7 @@ class Light():
     
 
     def angle(self) -> Light:
-        """ Detaches the data and wavelength tensor from the computational graph
+        """ Elementwise phase angle of data as a new Light. Differentiable — does NOT detach.
         """        
         
         data = self.data.angle()
@@ -154,7 +149,7 @@ class Light():
                      )    
         
     def cpu(self) -> Light:
-        """ Detaches the data and wavelength tensor from the computational graph
+        """ Moves data to CPU (wavelengths/spacing are detached). Data itself is NOT detached.
         """        
         
         data = self.data.cpu()

@@ -132,7 +132,7 @@ class ElectricField(Light):
         return ElectricField(data = data, wavelengths=wavelengths, spacing = spacing, identifier=self.identifier)
     
     def abs(self) -> IntensityField:
-        """ Detaches the data and wavelength tensor from the computational graph
+        """ Amplitude |E| (NOT intensity |E|^2) as an IntensityField. Differentiable — does NOT detach.
         """        
         
         data = self.data.abs()
@@ -143,7 +143,7 @@ class ElectricField(Light):
     
 
     def angle(self) -> IntensityField:
-        """ Detaches the data and wavelength tensor from the computational graph
+        """ Phase angle of E as an IntensityField. Differentiable — does NOT detach.
         """        
         
         data = self.data.angle()
@@ -153,11 +153,11 @@ class ElectricField(Light):
         return IntensityField(data = data, wavelengths=wavelengths, spacing = spacing, identifier=self.identifier)    
     
     def get_intensity(self):
-        """Returns the intensity field from the Electric Field
+        """Returns |E| (amplitude/magnitude) as an IntensityField.
 
-        Returns:
-            Intensity Field: The intensity field after the abs() operation
-        """        
+        NOTE: this is the amplitude |E|, NOT the optical intensity |E|^2.
+        Square the result if you need intensity.
+        """
         data = self.data.abs()
         
         new_intensity_field = IntensityField(

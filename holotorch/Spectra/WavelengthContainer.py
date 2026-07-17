@@ -15,6 +15,7 @@ import torch
 import torch.nn as nn
 
 from holotorch.utils.Dimensions import *
+from holotorch.utils.units import nm  # [I-06] __str__ uses nm; was never imported
 
 class WavelengthContainer(nn.Module):
     
